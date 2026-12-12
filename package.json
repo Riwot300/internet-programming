@@ -1,0 +1,19 @@
+{
+  "name": "discover-bahir-dar",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Discover Bahir Dar tourism portal with server-side authentication",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

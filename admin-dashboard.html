@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Discover Bahir Dar</title>
+  <meta name="description" content="Demonstration admin dashboard for Discover Bahir Dar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var raw = sessionStorage.getItem("dbd_demo_session");
+        var session = raw ? JSON.parse(raw) : null;
+        if (!session || session.role !== "admin") location.replace("login.html");
+      } catch (error) {
+        location.replace("login.html");
+      }
+    })();
+  </script>
+</head>
+<body class="dash-body" data-demo-admin>
+  <div class="dash-layout">
+    <aside class="dash-sidebar">
+      <a class="dash-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">BD</span>
+        <span>
+          <strong>Discover Bahir Dar</strong>
+          <span>Admin Dashboard</span>
+        </span>
+      </a>
+      <ul class="dash-nav">
+        <li><a href="#overview" data-dash-view="overview" class="active">Overview</a></li>
+        <li><a href="#users" data-dash-view="users">User management</a></li>
+        <li><a href="#content" data-dash-view="content">Content management</a></li>
+        <li><a href="#activity" data-dash-view="activity">Recent activity</a></li>
+        <li><a href="index.html">View website</a></li>
+      </ul>
+      <div class="dash-user">
+        <strong data-session-name>Portal Admin</strong>
+        <span>Role: <span data-session-role>admin</span></span>
+        <div style="margin-top:0.75rem;">
+          <button type="button" class="btn btn--gold" data-logout style="width:100%;">Logout</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div>
+          <h1 id="dashHeading">Dashboard overview</h1>
+          <p class="dash-note">Demonstration data for this browser session. Nothing is saved to a server.</p>
+        </div>
+        <div style="display:flex; gap:0.6rem; align-items:center;">
+          <button type="button" class="btn btn--outline-dark dash-menu-btn" data-dash-menu aria-expanded="false">Menu</button>
+          <button type="button" class="btn btn--outline-dark" data-logout>Logout</button>
+        </div>
+      </header>
+
+      <div class="dash-content">
+        <section data-dash-panel="overview">
+          <div class="stat-grid">
+            <article class="stat-card"><span>Registered users</span><strong data-stat="users">0</strong></article>
+            <article class="stat-card"><span>Active accounts</span><strong data-stat="active">0</strong></article>
+            <article class="stat-card"><span>Admin accounts</span><strong data-stat="admins">0</strong></article>
+            <article class="stat-card"><span>Content items</span><strong data-stat="records">0</strong></article>
+            <article class="stat-card"><span>Website pages</span><strong data-stat="pages">0</strong></article>
+          </div>
+          <section class="panel">
+            <h2 style="font-size:1.2rem;margin-top:0;">Recent activity</h2>
+            <ul class="activity-list" id="activityPreview"></ul>
+          </section>
+        </section>
+
+        <section data-dash-panel="users" hidden>
+          <div class="panel table-panel">
+            <div class="panel-head">
+              <h2>User management</h2>
+            </div>
+            <p class="dash-note" style="padding:1rem 1.25rem 0;">Sample visitor records. Status changes stay in this browser tab.</p>
+            <div class="data-toolbar">
+              <label class="sr-only" for="adminSearch">Search users</label>
+              <input id="adminSearch" type="search" placeholder="Search name, email, username...">
+              <select id="adminRoleFilter" aria-label="Filter by role">
+                <option value="all">All roles</option>
+                <option value="admin">Admin</option>
+                <option value="user">User</option>
+              </select>
+              <select id="adminStatusFilter" aria-label="Filter by status">
+                <option value="all">All status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section data-dash-panel="content" hidden>
+          <div class="dash-panels">
+            <div class="panel">
+              <h2 style="font-size:1.2rem;margin-top:0;">Add a content draft</h2>
+              <p class="dash-note">This form only updates the demonstration list below.</p>
+              <form id="contentForm">
+                <div class="form-field">
+                  <label for="contentTitle">Title</label>
+                  <input id="contentTitle" placeholder="Notice title">
+                </div>
+                <div class="form-field">
+                  <label for="contentKind">Type</label>
+                  <select id="contentKind">
+                    <option>News</option>
+                    <option>Page</option>
+                    <option>Gallery</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="contentBody">Description</label>
+                  <textarea id="contentBody" rows="4" placeholder="Write a short portal note..."></textarea>
+                </div>
+                <button class="btn btn--primary" type="submit" style="margin-top:1rem;">Save draft</button>
+                <div id="contentStatus" class="alert" hidden style="margin-top:1rem;"></div>
+              </form>
+            </div>
+            <div class="panel table-panel">
+              <div class="panel-head">
+                <h2>Website content</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th>Updated</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="contentBodyRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section data-dash-panel="activity" hidden>
+          <div class="panel">
+            <h2 style="font-size:1.2rem;margin-top:0;">Recent activity</h2>
+            <ul class="activity-list" id="activityList"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

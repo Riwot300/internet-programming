@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Discover Bahir Dar</title>
+  <meta name="description" content="Demonstration login for the Discover Bahir Dar tourism portal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-gate">
+  <div class="auth-stage">
+    <section class="auth-visual" aria-hidden="true">
+      <img src="images/hero-lake-tana.jpg" alt="">
+      <div class="auth-visual-overlay">
+        <p class="eyebrow">Amhara Region · Ethiopia</p>
+        <h2>Discover Bahir Dar</h2>
+        <p>Lake Tana, Blue Nile Falls, and lakeside heritage — sign in to explore the tourism portal.</p>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="brand auth-brand">
+          <span class="brand-mark" aria-hidden="true">BD</span>
+          <span class="brand-text">
+            <strong>Discover Bahir Dar</strong>
+            <span>Tourism Information Portal</span>
+          </span>
+        </div>
+
+        <div id="authAlert" class="alert" hidden></div>
+
+        <h1>Login</h1>
+        <p class="auth-lead">Sign in with a demonstration account to open the visitor site or the admin dashboard.</p>
+
+        <form id="loginForm" novalidate>
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="Enter username">
+          <div class="field-error" id="login-username-error"></div>
+
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password">
+            <button type="button" class="toggle-password" data-toggle-password="login-password" aria-label="Show password">Show</button>
+          </div>
+          <div class="field-error" id="login-password-error"></div>
+
+          <button class="btn btn--gold btn--block auth-submit" type="submit">Login</button>
+        </form>
+
+        <div class="demo-accounts">
+          <strong>Demonstration accounts only</strong>
+          <p>These sign-ins are stored in this browser tab. They are not real accounts.</p>
+          <p><span>Admin</span> <code>admin</code> / <code>admin123</code></p>
+          <p><span>Visitor</span> <code>user</code> / <code>user123</code></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Discover Bahir Dar</title>
+  <meta name="description" content="Contact Discover Bahir Dar with questions and suggestions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-contacts"><span>Bahir Dar, Amhara Region, Ethiopia</span><a href="mailto:aemromanie@gmail.com">aemromanie@gmail.com</a></div>
+      <div class="top-actions" data-auth-slot><a class="auth-link" href="login.html">Login</a></div>
+    </div>
+  </div>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">BD</span><span class="brand-text"><strong>Discover Bahir Dar</strong><span>Tourism Information Portal</span></span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Services</button>
+          <ul class="dropdown">
+            <li><a href="services.html">All Services</a></li>
+            <li><a href="destinations.html">Attractions</a></li>
+            <li><a href="experiences.html">Experiences</a></li>
+            <li><a href="accommodation.html">Stay &amp; Dine</a></li>
+          </ul>
+        </li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+        <li><a class="nav-cta" href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><div class="container"><p class="eyebrow">We would be glad to hear from you</p><h1>Contact Us</h1><p>Send us a question, suggestion, or request for general tourism information.</p></div></section>
+    <section class="section"><div class="container why">
+      <div>
+        <h2>Get in Touch</h2>
+        <p>Have a question about exploring Bahir Dar? Use the contact form or reach out through the contact details below.</p>
+        <p><strong>Location</strong><br>Bahir Dar, Amhara Region, Ethiopia</p>
+        <p><strong>Email</strong><br><a href="mailto:aemromanie@gmail.com">aemromanie@gmail.com</a></p>
+        <p><strong>Portal access</strong><br><a href="login.html">Sign in to the dashboard</a></p>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <h2>Send Us a Message</h2>
+        <label for="contact-name">Full Name</label>
+        <input id="contact-name" name="name" type="text" placeholder="Enter your full name" required>
+        <label for="contact-email">Email Address</label>
+        <input id="contact-email" name="email" type="email" placeholder="Enter your email address" required>
+        <label for="contact-subject">Subject</label>
+        <input id="contact-subject" name="subject" type="text" placeholder="What is your message about?" required>
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+        <button class="btn btn--gold" type="submit">Send Message</button>
+        <p id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><div><h3>Discover Bahir Dar</h3><p>Your guide to exploring Bahir Dar, Ethiopia.</p></div><div><h3>Explore</h3><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="news.html">News</a></li></ul></div><div><h3>Contact</h3><ul><li>Bahir Dar, Ethiopia</li><li><a href="mailto:aemromanie@gmail.com">Email us</a></li></ul></div></div><div class="container footer-note">© 2026 Discover Bahir Dar.</div></footer>
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
